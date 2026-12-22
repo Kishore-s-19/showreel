@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1600, initial-scale=1.0" />
+<title>KISHORE — Contra Showreel (ref_video_2 style)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@500;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1600px;
+    height: 1200px;
+    overflow: hidden;
+    background: #000000;
+    font-family: 'Manrope', 'Inter', 'Segoe UI', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    color: #ffffff;
+  }
+
+  #stage {
+    position: relative;
+    width: 1600px;
+    height: 1200px;
+    overflow: hidden;
+    background: #000000;
+  }
+
+  /* Subtle diagonal watermark repeating texture across pure #000000 (signature ref_video_2 detail) */
+  #watermark {
+    position: absolute;
+    inset: -300px;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='120'%3E%3Ctext x='20' y='66' transform='rotate(-16 130 60)' fill='%23FFFFFF' font-family='Inter,Arial,sans-serif' font-size='19' font-weight='600' letter-spacing='1.2'%3EBuilt by Kishore%3C/text%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+
+  .layer {
+    position: absolute;
+    inset: 0;
+    display: none;
+    z-index: 10;
+    overflow: hidden;
+  }
+
+  /* Shared crisp rounded card styling (exact ref_video_2 geometry) */
+  .ui-card {
+    position: absolute;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #111114;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 36px 90px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.04);
+    transform-origin: center center;
+    will-change: transform, opacity;
+  }
+  .ui-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  /* Smooth vector cursor overlay (signature real-software feel) */
+  #cursor {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    z-index: 60;
+    pointer-events: none;
+    display: none;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.55));
+  }
+
+  /* Subtle vignette keeping edges pure OLED #000000 */
+  #edge-vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    background: radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,0.55) 100%);
+  }
+
+  /* Subtle dot grid for ref video_1 bounding-box flash divider */
+  .dot-grid {
+    background-color: #050507;
+    background-image: radial-gradient(rgba(255,255,255,0.11) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+  }
+
+  /* ========== ACT 1: TITLE HOOK (0.000 - 2.017s) ========== */
+  #act1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+  }
+  .partner-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 22px 10px 14px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #0d0e11;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    box-shadow: 0 12px 32px rgba(59, 110, 255, 0.20);
+  }
+  .partner-pill img {
+    width: 24px;
+    height: 24px;
+    display: block;
+  }
+  .headline-mask {
+    overflow: hidden;
+    padding: 6px 10px;
+  }
+  .hero-headline {
+    font-family: 'Inter', 'Manrope', sans-serif;
+    font-size: 84px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    color: #ffffff;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .hero-sub {
+    font-family: 'Inter', 'Manrope', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #3B6EFF;
+    text-align: center;
+  }
+
+  /* ========== ACT 2: RAPID 2D CARDS (2.017 - 6.667s) ========== */
+  #act2 .ui-card {
+    left: 50%;
+    top: 50%;
+  }
+
+  /* Subtle bottom-left floating card tag pill */
+  .card-tag {
+    position: absolute;
+    left: 22px;
+    bottom: 20px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(6, 6, 8, 0.72);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-tag .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #3B6EFF;
+  }
+
+  /* ========== ACT 2B: FIGMA BOUNDING BOX FLASH (ref video_1 00:27) ========== */
+  #act2b {
+    align-items: center;
+    justify-content: center;
+  }
+  .bbox-wrap {
+    position: relative;
+    padding: 36px 68px;
+    border: 2.5px solid #3B6EFF;
+    background: rgba(59, 110, 255, 0.05);
+  }
+  .bbox-handle {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: #ffffff;
+    border: 2.5px solid #3B6EFF;
+  }
+  .bh-tl { top: -8px; left: -8px; }
+  .bh-tr { top: -8px; right: -8px; }
+  .bh-bl { bottom: -8px; left: -8px; }
+  .bh-br { bottom: -8px; right: -8px; }
+  .bbox-pill {
+    position: absolute;
+    bottom: -38px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 5px 14px;
+    border-radius: 4px;
+    background: #3B6EFF;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+  .bbox-title {
+    font-size: 76px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+
+  /* ========== ACT 3: VERTICAL WHIP-SCROLL STACK (7.35 - 10.67s) ========== */
+  #act3-stack {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 1180px;
+    transform-origin: center 600px;
+    will-change: transform;
+  }
+  .stack-card {
+    width: 1180px;
+    height: 760px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 30px;
+    background: #101014;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.72);
+    position: relative;
+  }
+  .stack-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  /* ========== ACT 3B: FLASH 3x3 BENTO TEASER (10.67 - 11.32s) ========== */
+  #act3b-grid {
+    position: absolute;
+    inset: 22px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 20px;
+    transform-origin: center center;
+  }
+  .teaser-tile {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    background: #0d0d11;
+  }
+  .teaser-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  /* ========== ACT 4A: 3D HORIZONTAL CAROUSEL SPIN (11.32 - 13.60s) ========== */
+  #act4a {
+    perspective: 1450px;
+    perspective-origin: 50% 50%;
+  }
+  .carousel-stage {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+  }
+  .car-card {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1040px;
+    height: 600px;
+    margin-left: -520px;
+    margin-top: -300px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 40px 100px rgba(0,0,0,0.85);
+    backface-visibility: hidden;
+    background: #0a0a0d;
+  }
+  .car-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  /* ========== ACT 4B: DUAL PHONES ON TRAVERTINE STONE (ref video_1 00:29) ========== */
+  #act4b-wrap {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  #stone-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.95) contrast(1.04);
+  }
+  .split-word {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Inter', 'Manrope', sans-serif;
+    font-size: 132px;
+    font-weight: 900;
+    letter-spacing: -0.045em;
+    color: #111216;
+    opacity: 0.90;
+    z-index: 2;
+    user-select: none;
+  }
+  .sw-left { left: 48px; }
+  .sw-right { right: 48px; }
+  .phone-mockup {
+    position: absolute;
+    width: 312px;
+    height: 654px;
+    top: 50%;
+    border-radius: 44px;
+    padding: 12px;
+    background: linear-gradient(145deg, #27292e, #0e0f12);
+    box-shadow: 0 38px 72px rgba(0, 0, 0, 0.42), 0 0 0 1.5px rgba(255,255,255,0.22) inset;
+    z-index: 4;
+  }
+  .phone-screen {
+    width: 100%;
+    height: 100%;
+    border-radius: 34px;
+    overflow: hidden;
+    background: #ffffff;
+    position: relative;
+  }
+  .phone-screen.pad-top {
+    padding-top: 32px;
+    background: #ffffff;
+  }
+  .phone-screen.pad-top-dark {
+    padding-top: 28px;
+    background: #000000;
+  }
+  .phone-notch {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 88px;
+    height: 20px;
+    border-radius: 999px;
+    background: #0d0e11;
+    z-index: 6;
+  }
+  .phone-screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  /* ========== ACT 4C: SIGNATURE 3D 5-WALL UNFOLDED GALLERY TUNNEL ========== */
+  #act4c {
+    perspective: 1120px;
+    perspective-origin: 50% 50%;
+    background: #000000;
+  }
+  #tunnel-world {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+  }
+  .twall {
+    position: absolute;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.85);
+    background: #0b0b0e;
+    backface-visibility: visible;
+  }
+  .twall img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .twall-center {
+    width: 960px;
+    height: 620px;
+    margin-left: -480px;
+    margin-top: -310px;
+    z-index: 5;
+  }
+  /* Exact hinge math: walls attach cleanly outside the center card with 26px floating obsidian gap, swinging +Z toward camera */
+  .twall-left {
+    width: 900px;
+    height: 620px;
+    transform: translate3d(-1406px, -310px, 0px) rotateY(58deg);
+    transform-origin: right center;
+  }
+  .twall-right {
+    width: 900px;
+    height: 620px;
+    transform: translate3d(506px, -310px, 0px) rotateY(-58deg);
+    transform-origin: left center;
+  }
+  .twall-top {
+    width: 960px;
+    height: 700px;
+    transform: translate3d(-480px, -1036px, 0px) rotateX(-62deg);
+    transform-origin: center bottom;
+  }
+  .twall-bottom {
+    width: 960px;
+    height: 700px;
+    transform: translate3d(-480px, 336px, 0px) rotateX(62deg);
+    transform-origin: center top;
+  }
+  .wall-shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(0,0,0,0.28), transparent 55%);
+  }
+
+  /* ========== ACT 5: KINETIC DRIFTING BENTO WALL (20.32 - 26.62s) ========== */
+  #act5 {
+    perspective: 1400px;
+    background: #000000;
+  }
+  #bento-canvas {
+    position: absolute;
+    width: 2960px;
+    height: 2100px;
+    left: 50%;
+    top: 50%;
+    margin-left: -1480px;
+    margin-top: -1050px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 24px;
+    padding: 24px;
+    transform-origin: center center;
+    will-change: transform;
+  }
+  .btile {
+    border-radius: 18px;
+    overflow: hidden;
+    background: #0e0e12;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 22px 48px rgba(0,0,0,0.65);
+    position: relative;
+  }
+  .btile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+  .btile.center-cover img {
+    object-position: center center;
+  }
+  .btile.k-tile {
+    background: #F6F4EF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-color: rgba(214,203,184,0.6);
+  }
+  .btile.k-tile img {
+    width: 170px;
+    height: 170px;
+    object-fit: contain;
+  }
+
+  /* ========== ACT 6: 3x3 LOCK -> K TILE ZOOM -> IVORY FINALE (26.62 - 30.62s) ========== */
+  #act6-grid {
+    position: absolute;
+    inset: 24px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 22px;
+    transform-origin: center center;
+  }
+  .f6-tile {
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.10);
+    background: #0d0d11;
+  }
+  .f6-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .f6-tile.center-k {
+    background: #F6F4EF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #D6CBB8;
+  }
+  .f6-tile.center-k img {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+  }
+
+  #finale-card {
+    position: absolute;
+    inset: 0;
+    background: #F6F4EF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    overflow: hidden;
+    z-index: 40;
+  }
+  #finale-glow {
+    position: absolute;
+    bottom: -260px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1400px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(59,110,255,0.14) 0%, rgba(214,203,184,0.22) 45%, transparent 74%);
+    pointer-events: none;
+  }
+  #finale-watermark {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Inter', 'Manrope', sans-serif;
+    font-size: 265px;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(28, 29, 32, 0.11);
+    white-space: nowrap;
+    user-select: none;
+    pointer-events: none;
+    line-height: 0.92;
+  }
+  .finale-k {
+    width: 112px;
+    height: 112px;
+    object-fit: contain;
+  }
+  .finale-title {
+    font-family: 'Inter', 'Manrope', sans-serif;
+    font-size: 68px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    color: #1C1D20;
+    text-align: center;
+    line-height: 1.06;
+    max-width: 1160px;
+  }
+  .finale-sub {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #4D515A;
+    text-align: center;
+  }
+  .finale-cta {
+    margin-top: 8px;
+    padding: 13px 28px;
+    border-radius: 999px;
+    background: #1C1D20;
+    color: #F6F4EF;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="watermark"></div>
+  <div id="edge-vignette"></div>
+
+  <!-- ACT 1: TITLE HOOK -->
+  <div id="act1" class="layer">
+    <div id="a1-pill" class="partner-pill">
+      <img src="assets/K-Monogram-Black-Flat.svg" alt="K" />
+      <span>Full-Stack &amp; AI Developer</span>
+    </div>
+    <div class="headline-mask">
+      <div id="a1-title" class="hero-headline">DESIGNING &amp; DEVELOPING</div>
+    </div>
+    <div id="a1-sub" class="hero-sub">REACT &nbsp;•&nbsp; SPRING BOOT &nbsp;•&nbsp; AR &nbsp;•&nbsp; AI</div>
+  </div>
+
+  <!-- ACT 2: RAPID ON-BEAT 2D CARDS -->
+  <div id="act2" class="layer">
+    <div id="a2-card" class="ui-card" style="width:1100px;height:660px;margin-left:-550px;margin-top:-330px;">
+      <img id="a2-img" src="assets/groomup-home.jpg" alt="" />
+      <div class="card-tag"><span class="dot"></span><span id="a2-label">GROOMUPAPP</span></div>
+    </div>
+  </div>
+
+  <!-- ACT 2B: FIGMA BOUNDING BOX FLASH (ref video_1) -->
+  <div id="act2b" class="layer dot-grid">
+    <div id="a2b-box" class="bbox-wrap">
+      <div class="bbox-handle bh-tl"></div>
+      <div class="bbox-handle bh-tr"></div>
+      <div class="bbox-handle bh-bl"></div>
+      <div class="bbox-handle bh-br"></div>
+      <div class="bbox-title">FULL-STACK BUILDS</div>
+      <div class="bbox-pill">1600 × 1200 &nbsp;•&nbsp; 60 FPS</div>
+    </div>
+  </div>
+
+  <!-- ACT 3: VERTICAL WHIP-SCROLL FILMSTRIP -->
+  <div id="act3" class="layer">
+    <div id="act3-stack">
+      <div class="stack-card">
+        <img id="s3-f1" src="assets/f1/000.jpg" style="object-position:center;" alt="" />
+        <div class="card-tag"><span class="dot"></span><span>GROOMUP — STUDIO VISUAL</span></div>
+      </div>
+      <div class="stack-card">
+        <img src="assets/groomup-section-01.jpg" alt="" />
+        <div class="card-tag"><span class="dot"></span><span>GROOMUP — ESSENTIALS</span></div>
+      </div>
+      <div class="stack-card">
+        <img src="assets/hershey-pdp.jpg" alt="" />
+        <div class="card-tag"><span class="dot"></span><span>HERSHEY — PRODUCT PAGE</span></div>
+      </div>
+      <div class="stack-card">
+        <img src="assets/journey-fleet.jpg" alt="" />
+        <div class="card-tag"><span class="dot"></span><span>JOURNEY — FLEET &amp; ROUTES</span></div>
+      </div>
+      <div class="stack-card">
+        <img src="assets/menuar-desktop.jpg" alt="" />
+        <div class="card-tag"><span class="dot"></span><span>MENUAR — LIVE MENU</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACT 3B: FLASH 3x3 BENTO TEASER -->
+  <div id="act3b" class="layer">
+    <div id="act3b-grid">
+      <div class="teaser-tile"><img src="assets/groomup-home.jpg" /></div>
+      <div class="teaser-tile"><img src="assets/hershey-splash.jpg" style="object-position:center;" /></div>
+      <div class="teaser-tile"><img src="assets/journey-home.jpg" /></div>
+      <div class="teaser-tile"><img id="t3b-f1" src="assets/f1/030.jpg" /></div>
+      <div class="teaser-tile"><img src="assets/menuar-desktop.jpg" /></div>
+      <div class="teaser-tile"><img id="t3b-f4" src="assets/f4/030.jpg" /></div>
+      <div class="teaser-tile"><img src="assets/groomup-shirts.jpg" /></div>
+      <div class="teaser-tile"><img id="t3b-f2" src="assets/f2/040.jpg" /></div>
+      <div class="teaser-tile"><img src="assets/hershey-pdp.jpg" /></div>
+    </div>
+  </div>
+
+  <!-- ACT 4A: 3D HORIZONTAL CAROUSEL SPIN -->
+  <div id="act4a" class="layer">
+    <div class="carousel-stage">
+      <div id="car-0" class="car-card">
+        <img id="car-f4" src="assets/f4/000.jpg" alt="" />
+        <div class="card-tag"><span class="dot"></span><span>JOURNEY CAR RENTALS</span></div>
+      </div>
+      <div id="car-1" class="car-card">
+        <img id="car-f2" src="assets/f2/000.jpg" alt="" />
+        <div class="card-tag"><span class="dot"></span><span>MENUAR — AR EXPERIENCE</span></div>
+      </div>
+      <div id="car-2" class="car-card">
+        <img src="assets/groomup-pdp.jpg" style="object-position:top center;" alt="" />
+        <div class="card-tag"><span class="dot"></span><span>GROOMUP — PRODUCT DETAIL</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACT 4B: DUAL PHONES ON TRAVERTINE STONE (ref video_1 00:29) -->
+  <div id="act4b" class="layer">
+    <div id="act4b-wrap">
+      <img id="stone-bg" src="assets/stone-stage.jpg" alt="" />
+      <div id="sw-left" class="split-word sw-left">REAL</div>
+      <div id="sw-right" class="split-word sw-right">APPS.</div>
+      <div id="phone-left" class="phone-mockup" style="left:450px;margin-top:-327px;">
+        <div class="phone-screen pad-top">
+          <div class="phone-notch"></div>
+          <img id="ph-menuar" src="assets/menuar-mobile.jpg" alt="" />
+        </div>
+      </div>
+      <div id="phone-right" class="phone-mockup" style="left:838px;margin-top:-327px;">
+        <div class="phone-screen pad-top-dark">
+          <div class="phone-notch"></div>
+          <img id="ph-groomup" src="assets/groomup-mobile.jpg" alt="" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACT 4C: SIGNATURE 3D 5-WALL UNFOLDED GALLERY TUNNEL -->
+  <div id="act4c" class="layer">
+    <div id="tunnel-world">
+      <div class="twall twall-left"><img src="assets/groomup-collection.jpg" style="height:100%;object-fit:cover;object-position:top center;" /><div class="wall-shade"></div></div>
+      <div class="twall twall-right"><img src="assets/hershey-splash.jpg" style="height:100%;object-fit:cover;object-position:center;" /><div class="wall-shade" style="background:linear-gradient(-90deg, rgba(0,0,0,0.22), transparent 55%);"></div></div>
+      <div class="twall twall-top"><img src="assets/menuar-desktop.jpg" style="height:100%;object-fit:cover;" /><div class="wall-shade"></div></div>
+      <div class="twall twall-bottom"><img src="assets/groomup-shirts.jpg" style="height:100%;object-fit:cover;" /><div class="wall-shade"></div></div>
+      <div class="twall twall-center"><img id="tunnel-scroll-img" src="assets/journey-full.jpg" /></div>
+    </div>
+  </div>
+
+  <!-- ACT 5: KINETIC DRIFTING BENTO / MASONRY WALL -->
+  <div id="act5" class="layer">
+    <div id="bento-canvas">
+      <!-- Row 1 -->
+      <div class="btile"><img src="assets/groomup-home.jpg" /></div>
+      <div class="btile center-cover"><img id="b-f4" src="assets/f4/000.jpg" /></div>
+      <div class="btile"><img src="assets/hershey-splash.jpg" style="object-position:center;" /></div>
+      <div class="btile"><img src="assets/journey-tariffs.jpg" /></div>
+      <!-- Row 2 -->
+      <div class="btile"><img src="assets/groomup-collection.jpg" /></div>
+      <div class="btile center-cover"><img id="b-f1" src="assets/f1/000.jpg" /></div>
+      <div class="btile"><img src="assets/journey-home.jpg" /></div>
+      <div class="btile"><img src="assets/hershey-order.jpg" /></div>
+      <!-- Row 3 -->
+      <div class="btile"><img src="assets/menuar-desktop.jpg" /></div>
+      <div class="btile"><img src="assets/groomup-shirts.jpg" /></div>
+      <div class="btile k-tile"><img src="assets/K-Monogram-Charcoal-Champagne.svg" /></div>
+      <div class="btile center-cover"><img id="b-f2" src="assets/f2/000.jpg" /></div>
+      <!-- Row 4 -->
+      <div class="btile"><img src="assets/hershey-pdp.jpg" /></div>
+      <div class="btile"><img src="assets/journey-fleet.jpg" /></div>
+      <div class="btile"><img src="assets/groomup-pdp.jpg" /></div>
+      <div class="btile"><img src="assets/groomup-section-02.jpg" /></div>
+    </div>
+  </div>
+
+  <!-- ACT 6: 3x3 LOCK -> K TILE ZOOM -> WARM IVORY FINALE -->
+  <div id="act6" class="layer">
+    <div id="act6-grid">
+      <div class="f6-tile"><img src="assets/groomup-home.jpg" /></div>
+      <div class="f6-tile"><img src="assets/hershey-splash.jpg" style="object-position:center;" /></div>
+      <div class="f6-tile"><img src="assets/journey-home.jpg" /></div>
+      <div class="f6-tile"><img id="f6-f1" src="assets/f1/050.jpg" /></div>
+      <div class="f6-tile center-k"><img src="assets/K-Monogram-Charcoal-Champagne.svg" /></div>
+      <div class="f6-tile"><img id="f6-f4" src="assets/f4/050.jpg" /></div>
+      <div class="f6-tile"><img src="assets/menuar-desktop.jpg" /></div>
+      <div class="f6-tile"><img id="f6-f2" src="assets/f2/048.jpg" /></div>
+      <div class="f6-tile"><img src="assets/groomup-collection.jpg" /></div>
+    </div>
+    <div id="finale-card" style="opacity:0;">
+      <div id="finale-glow"></div>
+      <div id="finale-watermark">KISHORE.</div>
+      <img id="fin-k" class="finale-k" src="assets/K-Monogram-Charcoal-Champagne.svg" alt="K" />
+      <div id="fin-title" class="finale-title">Turning ideas into<br/>real software.</div>
+      <div id="fin-sub" class="finale-sub">KISHORE S &nbsp;•&nbsp; FULL-STACK &amp; AI &nbsp;•&nbsp; AR &amp; WEB</div>
+      <div id="fin-cta" class="finale-cta">Let's build something remarkable</div>
+    </div>
+  </div>
+
+  <!-- Crisp vector mouse cursor -->
+  <svg id="cursor" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
+    <path d="M4 2 L4 23 L10 17.5 L14.5 26 L18 24.3 L13.6 15.8 L21.5 15.8 Z" fill="#FFFFFF" stroke="#0B0B0D" stroke-width="1.8" stroke-linejoin="round"/>
+  </svg>
+</div>
+
+<script>
+// ==================== MATH & EASING HELPERS ====================
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const prog = (t, t0, t1) => clamp((t - t0) / Math.max(1e-6, t1 - t0));
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeOutExpo = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
+const easeOutCubic = x => 1 - Math.pow(1 - x, 3);
+const easeInOutCubic = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const easeInExpo = x => x <= 0 ? 0 : Math.pow(2, 10 * x - 10);
+
+const pad3 = n => String(Math.max(0, Math.min(95, Math.floor(n)))).padStart(3, '0');
+const framePath = (dir, t, speed = 1.0, offset = 0) => {
+  const raw = Math.floor((t * 24 * speed + offset));
+  const wrapped = ((raw % 96) + 96) % 96;
+  return `assets/${dir}/${pad3(wrapped)}.jpg`;
+};
+
+const showOnly = id => {
+  for (const el of document.querySelectorAll('.layer')) {
+    el.style.display = (el.id === id) ? ((id === 'act1' || id === 'act2b') ? 'flex' : 'block') : 'none';
+  }
+};
+
+// DOM references
+const watermark = document.getElementById('watermark');
+const cursor = document.getElementById('cursor');
+const a1Pill = document.getElementById('a1-pill');
+const a1Title = document.getElementById('a1-title');
+const a1Sub = document.getElementById('a1-sub');
+const a2Card = document.getElementById('a2-card');
+const a2Img = document.getElementById('a2-img');
+const a2Label = document.getElementById('a2-label');
+const a2bBox = document.getElementById('a2b-box');
+const act3Stack = document.getElementById('act3-stack');
+const s3F1 = document.getElementById('s3-f1');
+const act3bGrid = document.getElementById('act3b-grid');
+const car0 = document.getElementById('car-0');
+const car1 = document.getElementById('car-1');
+const car2 = document.getElementById('car-2');
+const carF4 = document.getElementById('car-f4');
+const carF2 = document.getElementById('car-f2');
+const swLeft = document.getElementById('sw-left');
+const swRight = document.getElementById('sw-right');
+const phoneLeft = document.getElementById('phone-left');
+const phoneRight = document.getElementById('phone-right');
+const phMenuar = document.getElementById('ph-menuar');
+const phGroomup = document.getElementById('ph-groomup');
+const stoneBg = document.getElementById('stone-bg');
+const tunnelWorld = document.getElementById('tunnel-world');
+const tunnelScrollImg = document.getElementById('tunnel-scroll-img');
+const bentoCanvas = document.getElementById('bento-canvas');
+const bF1 = document.getElementById('b-f1');
+const bF2 = document.getElementById('b-f2');
+const bF4 = document.getElementById('b-f4');
+const act6Grid = document.getElementById('act6-grid');
+const finaleCard = document.getElementById('finale-card');
+const finK = document.getElementById('fin-k');
+const finTitle = document.getElementById('fin-title');
+const finSub = document.getElementById('fin-sub');
+const finCta = document.getElementById('fin-cta');
+const finWm = document.getElementById('finale-watermark');
+
+let lastA2Src = '';
+
+// ==================== MAIN DETERMINISTIC RENDERER ====================
+window.renderAt = function(t) {
+  // Subtle slow diagonal drift of background watermark across entire film
+  watermark.style.backgroundPosition = `${(t * 28).toFixed(1)}px ${(t * -12).toFixed(1)}px`;
+  watermark.style.opacity = t >= 27.6 ? '0' : '0.048';
+  cursor.style.display = 'none';
+
+  // -------- ACT 1: 0.000 -> 2.017s (TITLE HOOK) --------
+  if (t < 2.017) {
+    showOnly('act1');
+    const pPill = easeOutExpo(prog(t, 0.00, 0.45));
+    const pTitle = easeOutExpo(prog(t, 0.08, 0.62));
+    const pSub = easeOutExpo(prog(t, 0.30, 0.85));
+    const pExit = easeInExpo(prog(t, 1.78, 2.017));
+
+    a1Pill.style.opacity = clamp(pPill * (1 - pExit));
+    a1Pill.style.transform = `translateY(${lerp(22, 0, pPill)}px) scale(${lerp(0.90, 1.0, pPill) * lerp(1, 1.06, pExit)})`;
+    a1Title.style.transform = `translateY(${lerp(110, 0, pTitle) - pExit * 24}px)`;
+    a1Title.style.opacity = clamp(1 - pExit);
+    a1Sub.style.opacity = clamp(pSub * (1 - pExit));
+    a1Sub.style.transform = `translateY(${lerp(18, 0, pSub)}px)`;
+    return;
+  }
+
+  // -------- ACT 2: 2.017 -> 6.667s (4 RAPID BEAT-SYNCED 2D CARDS) --------
+  if (t < 6.667) {
+    showOnly('act2');
+    let src, label, w, h, tx = 0, ty = 0, sc = 1, op = 1, objPos = 'top center';
+    if (t < 2.700) {
+      // Card 1: Groomup Home (exact 68.6% ref_video_2 width!)
+      const p = easeOutExpo(prog(t, 2.017, 2.38));
+      src = 'assets/groomup-home.jpg'; label = 'GROOMUPAPP';
+      w = 1100; h = 680;
+      sc = lerp(0.86, 1.0, p) + (t - 2.017) * 0.04;
+      cursor.style.display = 'block';
+      cursor.style.left = `${lerp(940, 390, easeInOutCubic(prog(t, 2.05, 2.65)))}px`;
+      cursor.style.top = `${lerp(720, 640, easeInOutCubic(prog(t, 2.05, 2.65)))}px`;
+    } else if (t < 3.783) {
+      // Card 2: Hershey Milkshake Splash
+      const p = easeOutExpo(prog(t, 2.700, 3.05));
+      src = 'assets/hershey-splash.jpg'; label = "HERSHEY'S MILK SHAKE";
+      w = 1040; h = 650; objPos = 'center center';
+      sc = lerp(0.82, 1.0, p) + (t - 2.700) * 0.045;
+    } else if (t < 4.983) {
+      // Card 3: Journey Booking UI slides horizontally left (ref_video_2 00:04.67!)
+      const p = easeOutExpo(prog(t, 3.783, 4.18));
+      src = 'assets/journey-home.jpg'; label = 'JOURNEY CAR RENTALS';
+      w = 1080; h = 675;
+      tx = lerp(1150, 0, p);
+      sc = lerp(0.95, 1.0, p) + (t - 3.783) * 0.025;
+      cursor.style.display = 'block';
+      cursor.style.left = `${lerp(1160, 760, easeInOutCubic(prog(t, 3.92, 4.88)))}px`;
+      cursor.style.top = `${lerp(660, 560, easeInOutCubic(prog(t, 3.92, 4.88)))}px`;
+    } else {
+      // Card 4: Groomup Collection — dramatic scale punch UP (58% -> 78%!)
+      const p = easeOutExpo(prog(t, 4.983, 5.45));
+      const pZoom = easeInOutCubic(prog(t, 5.40, 6.667));
+      src = 'assets/groomup-collection.jpg'; label = 'GROOMUP — 31 PRODUCTS';
+      w = 1140; h = 720;
+      sc = lerp(0.76, 0.94, p) + pZoom * 0.14;
+      objPos = `50% ${lerp(0, 18, pZoom)}%`;
+    }
+    if (lastA2Src !== src) { a2Img.src = src; lastA2Src = src; }
+    a2Label.textContent = label;
+    a2Img.style.objectPosition = objPos;
+    a2Card.style.width = `${w}px`;
+    a2Card.style.height = `${h}px`;
+    a2Card.style.marginLeft = `${-w / 2}px`;
+    a2Card.style.marginTop = `${-h / 2}px`;
+    a2Card.style.opacity = op;
+    a2Card.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${sc})`;
+    return;
+  }
+
+  // -------- ACT 2B: 6.667 -> 7.350s (ref video_1 BOUNDING BOX FLASH) --------
+  if (t < 7.350) {
+    showOnly('act2b');
+    const pIn = easeOutExpo(prog(t, 6.667, 6.92));
+    const pOut = easeInExpo(prog(t, 7.16, 7.350));
+    a2bBox.style.transform = `scale(${lerp(0.86, 1.0, pIn) * lerp(1.0, 1.12, pOut)})`;
+    a2bBox.style.opacity = clamp(pIn * (1 - pOut * 0.9));
+    return;
+  }
+
+  // -------- ACT 3: 7.350 -> 10.667s (VERTICAL WHIP-SCROLL STACK) --------
+  if (t < 10.667) {
+    showOnly('act3');
+    s3F1.src = framePath('f1', t - 7.350, 1.0, 0);
+    // Card pitch = 790px; centers card k vertically at y=220 (center 600)
+    const p1 = easeOutExpo(prog(t, 7.350, 7.72));
+    const p2 = easeOutExpo(prog(t, 8.02, 8.38));
+    const p3 = easeOutExpo(prog(t, 8.70, 9.06));
+    const p4 = easeOutExpo(prog(t, 9.38, 9.74));
+    const pPull = easeInOutCubic(prog(t, 9.95, 10.667));
+    const step = p1 * 0 + p2 * 790 + p3 * 790 + p4 * 790;
+    // Slight continuous creep inside pause
+    const creep = (t - 7.350) * 18;
+    const baseY = 220 - (step + creep);
+    const sc = lerp(1.0, 0.78, pPull);
+    // Adjust y on pull-back so 3 stacked cards stay nicely centered
+    const finalY = lerp(baseY, 220 - 1580 - 200, pPull);
+    act3Stack.style.transform = `translate3d(-50%, ${finalY.toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
+    return;
+  }
+
+  // -------- ACT 3B: 10.667 -> 11.317s (FLASH 3x3 BENTO TEASER) --------
+  if (t < 11.317) {
+    showOnly('act3b');
+    const p = easeOutExpo(prog(t, 10.667, 11.20));
+    document.getElementById('t3b-f1').src = framePath('f1', t, 1.0, 20);
+    document.getElementById('t3b-f2').src = framePath('f2', t, 1.0, 35);
+    document.getElementById('t3b-f4').src = framePath('f4', t, 1.0, 15);
+    act3bGrid.style.transform = `scale(${lerp(1.12, 1.0, p)})`;
+    return;
+  }
+
+  // -------- ACT 4A: 11.317 -> 13.600s (3D HORIZONTAL CAROUSEL SPIN) --------
+  if (t < 13.600) {
+    showOnly('act4a');
+    carF4.src = framePath('f4', t - 11.317, 1.1, 0);
+    carF2.src = framePath('f2', t - 11.317, 1.25, 10);
+    // Smooth cylinder rotation progress from card 0 -> 1 -> 2
+    const phase = (t < 12.15)
+      ? easeInOutCubic(prog(t, 11.317, 12.00)) * 0.5
+      : (t < 13.00)
+        ? 0.5 + easeOutExpo(prog(t, 12.15, 12.50)) * 0.5
+        : 1.0 + easeInOutCubic(prog(t, 13.00, 13.55)) * 1.0;
+
+    // Position 3 cards along a 3D arc (slot - phase)
+    const cards = [car0, car1, car2];
+    cards.forEach((el, idx) => {
+      const d = idx - phase; // 0 = dead center
+      const tx = d * 940;
+      const tz = -Math.abs(d) * 320;
+      const ry = -d * 34;
+      const op = clamp(1.25 - Math.abs(d) * 0.55);
+      el.style.opacity = op.toFixed(3);
+      el.style.zIndex = Math.round(100 - Math.abs(d) * 30);
+      el.style.transform = `translate3d(${tx.toFixed(1)}px, 0, ${tz.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${lerp(1.0, 0.88, Math.min(1, Math.abs(d)))})`;
+    });
+    return;
+  }
+
+  // -------- ACT 4B: 13.600 -> 15.717s (ref video_1 DUAL PHONES ON STONE STAGE) --------
+  if (t < 15.717) {
+    showOnly('act4b');
+    const pIn = easeOutExpo(prog(t, 13.600, 14.12));
+    const pHold = prog(t, 13.600, 15.717);
+    const pOut = easeInExpo(prog(t, 15.42, 15.717));
+    stoneBg.style.transform = `scale(${lerp(1.08, 1.0, pIn) + pHold * 0.03})`;
+    swLeft.style.transform = `translate3d(${lerp(-180, 0, pIn)}px, -50%, 0)`;
+    swRight.style.transform = `translate3d(${lerp(180, 0, pIn)}px, -50%, 0)`;
+    swLeft.style.opacity = clamp(pIn * (1 - pOut));
+    swRight.style.opacity = clamp(pIn * (1 - pOut));
+    phoneLeft.style.transform = `translate3d(0, ${lerp(140, -14, pIn) - Math.sin(pHold * Math.PI) * 14}px, 0) rotate(-3deg) scale(${lerp(0.92, 1.0, pIn)})`;
+    phoneRight.style.transform = `translate3d(0, ${lerp(200, 14, pIn) + Math.sin(pHold * Math.PI) * 14}px, 0) rotate(3deg) scale(${lerp(0.92, 1.0, pIn)})`;
+    // Subtle scale breathing inside phones (zero gap edges!)
+    phMenuar.style.transform = `scale(${lerp(1.0, 1.07, pHold)})`;
+    phGroomup.style.transform = `scale(${lerp(1.0, 1.07, pHold)})`;
+    document.getElementById('act4b-wrap').style.opacity = clamp(1 - pOut * 0.9);
+    return;
+  }
+
+  // -------- ACT 4C: 15.717 -> 20.317s (SIGNATURE 3D 5-WALL UNFOLDED GALLERY TUNNEL) --------
+  if (t < 20.317) {
+    showOnly('act4c');
+    const p = prog(t, 15.717, 20.317);
+    const pEase = easeInOutCubic(p);
+    // Start far back showing all 5 walls like an unfolded cube room, then push smoothly straight into Journey!
+    const z = lerp(-470, 210, pEase);
+    const rotX = lerp(4, 0, pEase);
+    const rotY = Math.sin(p * Math.PI) * 2.2;
+    tunnelWorld.style.transform = `translate3d(0, 0, ${z.toFixed(1)}px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+    // Live smooth scrolling inside the center Journey Car Rentals full-page screenshot!
+    const scrollPx = lerp(0, 1180, easeInOutCubic(prog(t, 16.05, 19.95)));
+    tunnelScrollImg.style.transform = `translateY(${-scrollPx.toFixed(1)}px)`;
+    return;
+  }
+
+  // -------- ACT 5: 20.317 -> 26.617s (BEAT-DROP DRIFTING BENTO WALL + TILTED INTRO) --------
+  if (t < 26.617) {
+    showOnly('act5');
+    bF1.src = framePath('f1', t - 20.317, 1.0, 12);
+    bF2.src = framePath('f2', t - 20.317, 1.0, 24);
+    bF4.src = framePath('f4', t - 20.317, 1.0, 6);
+
+    const pFlat = easeOutExpo(prog(t, 20.317, 21.42));
+    // Starts tilted 3D shallow mosaic (ref video_1 00:25), slams flat into ref_video_2 kinetic drift!
+    const rx = lerp(26, 0, pFlat);
+    const rz = lerp(-14, 0, pFlat);
+    // Rhythmic beat-synced pan waypoints
+    const seg = prog(t, 21.30, 26.617);
+    let px = 0, py = 0, sc = lerp(1.14, 0.72, pFlat);
+    if (t >= 21.30) {
+      const k1 = easeOutExpo(prog(t, 21.30, 22.15));
+      const k2 = easeOutExpo(prog(t, 22.30, 23.25));
+      const k3 = easeOutExpo(prog(t, 23.40, 24.45));
+      const k4 = easeOutExpo(prog(t, 24.65, 25.75));
+      const k5 = easeOutCubic(prog(t, 25.75, 26.617));
+      px = lerp(0, 340, k1) + lerp(0, -680, k2) + lerp(0, 420, k3) + lerp(0, -140, k4) + lerp(0, 60, k5);
+      py = lerp(0, 220, k1) + lerp(0, -140, k2) + lerp(0, -260, k3) + lerp(0, 180, k4) + lerp(0, 0, k5);
+      // Beat-snap scale breathing
+      const pulse = Math.pow(Math.abs(Math.sin((t - 21.30) * Math.PI * 1.9)), 8) * 0.04;
+      sc = lerp(0.76, 0.62, k4) + lerp(0, -0.02, k5) + pulse;
+    }
+    bentoCanvas.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+    return;
+  }
+
+  // -------- ACT 6: 26.617 -> 30.617s (ref video_1 3x3 LOCK -> K ZOOM -> IVORY FINALE) --------
+  showOnly('act6');
+  document.getElementById('f6-f1').src = framePath('f1', t, 1.0, 50);
+  document.getElementById('f6-f2').src = framePath('f2', t, 1.0, 42);
+  document.getElementById('f6-f4').src = framePath('f4', t, 1.0, 40);
+
+  if (t < 27.95) {
+    const pZoom = easeInExpo(prog(t, 26.95, 27.95));
+    const pGridIn = easeOutExpo(prog(t, 26.617, 26.90));
+    act6Grid.style.transform = `scale(${lerp(1.06, 1.0, pGridIn) * lerp(1.0, 3.65, pZoom)})`;
+    finaleCard.style.opacity = clamp(prog(t, 27.72, 27.95)).toFixed(3);
+  } else {
+    act6Grid.style.transform = 'scale(3.65)';
+    finaleCard.style.opacity = '1';
+    const pK = easeOutExpo(prog(t, 27.82, 28.35));
+    const pT = easeOutExpo(prog(t, 27.98, 28.55));
+    const pS = easeOutExpo(prog(t, 28.18, 28.72));
+    const pC = easeOutExpo(prog(t, 28.35, 28.90));
+    finK.style.transform = `scale(${lerp(0.75, 1.0, pK)}) translateY(${lerp(16, 0, pK)}px)`;
+    finK.style.opacity = clamp(pK);
+    finTitle.style.transform = `translateY(${lerp(28, 0, pT)}px)`;
+    finTitle.style.opacity = clamp(pT);
+    finSub.style.transform = `translateY(${lerp(18, 0, pS)}px)`;
+    finSub.style.opacity = clamp(pS);
+    finCta.style.transform = `translateY(${lerp(18, 0, pC)}px)`;
+    finCta.style.opacity = clamp(pC);
+    finWm.style.transform = `translate(-50%, ${lerp(40, 0, easeOutCubic(prog(t, 27.90, 29.20)))}px)`;
+  }
+};
+
+// Initial frame
+window.renderAt(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Kishore K Monogram">
+  <defs>
+    <clipPath id="clip-stem"><polygon points="127.2,82.0 187.2,82.0 187.2,430.0 127.2,430.0" /></clipPath>
+    <clipPath id="clip-up"><polygon points="213.2,245.0 213.2,211.0 316.4,82.0 384.4,82.0 254.0,245.0" /></clipPath>
+    <clipPath id="clip-low"><polygon points="213.2,267.0 213.2,301.0 316.4,430.0 384.4,430.0 254.0,267.0" /></clipPath>
+  </defs>
+  <rect width="512" height="512" fill="#F6F4EF" />
+  <g fill="#1C1D20">
+    <polygon points="127.2,82.0 187.2,82.0 187.2,430.0 127.2,430.0" />
+    <polygon points="213.2,245.0 213.2,211.0 316.4,82.0 384.4,82.0 254.0,245.0" />
+    <polygon points="213.2,267.0 213.2,301.0 316.4,430.0 384.4,430.0 254.0,267.0" />
+  </g>
+  <g fill="none" stroke="#D6CBB8" stroke-width="3.2" stroke-linecap="butt" stroke-linejoin="miter">
+    <g clip-path="url(#clip-stem)">
+      <line x1="127.2" y1="82.0" x2="157.2" y2="112.0" />
+      <line x1="187.2" y1="82.0" x2="157.2" y2="112.0" />
+      <line x1="157.2" y1="112.0" x2="157.2" y2="400.0" />
+      <line x1="127.2" y1="430.0" x2="157.2" y2="400.0" />
+      <line x1="187.2" y1="430.0" x2="157.2" y2="400.0" />
+    </g>
+    <g clip-path="url(#clip-up)">
+      <line x1="316.4" y1="82.0" x2="323.2" y2="116.0" />
+      <line x1="384.4" y1="82.0" x2="323.2" y2="116.0" />
+      <line x1="323.2" y1="116.0" x2="239.2" y2="221.0" />
+      <line x1="213.2" y1="211.0" x2="239.2" y2="221.0" />
+      <line x1="254.0" y1="245.0" x2="239.2" y2="221.0" />
+    </g>
+    <g clip-path="url(#clip-low)">
+      <line x1="316.4" y1="430.0" x2="323.2" y2="396.0" />
+      <line x1="384.4" y1="430.0" x2="323.2" y2="396.0" />
+      <line x1="323.2" y1="396.0" x2="239.2" y2="291.0" />
+      <line x1="213.2" y1="301.0" x2="239.2" y2="291.0" />
+      <line x1="254.0" y1="267.0" x2="239.2" y2="291.0" />
+    </g>
+  </g>
+</svg>

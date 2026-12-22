@@ -1,0 +1,19 @@
+# Third-party reference videos (keep local only)
+ref video_1.mp4
+ref_video_2.mp4
+00-REFERENCE-VIDEO/*.mp4
+00-REFERENCE-VIDEO/*.mov
+00-REFERENCE-VIDEO/*.webm
+
+# Personal portfolio captures containing portrait/avatar
+01-BRAND/Portfolio-Reference/
+
+# Regenerable showreel frame caches (rebuilt via showreel-builder/prepare_assets.py)
+showreel-builder/assets/
+__pycache__/
+*.pyc
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
