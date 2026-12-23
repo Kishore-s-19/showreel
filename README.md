@@ -5,6 +5,7 @@ A `30.6s`, **`1600 × 1200` (`4:3`)**, **`60 fps`**, H.264 (`yuv420p`) motion-gr
 ## Final Export
 - **`07-FINAL-EXPORT/KISHORE-CONTRA-SHOWREEL-REF2.mp4`** (`40.04 MB`, `1600 × 1200` `4:3`, `60 fps`, `H.264`, silent master ready for music)
 - **`07-FINAL-EXPORT/SHOWREEL-CONTACT-SHEET.jpg`** — 16-beat preview sheet
+- **`07-FINAL-EXPORT/JITTER-TUTORIAL-FROM-SCRATCH.mp4`** (`13.37 MB`, `1920 × 1080`, `30 fps`, `72s`) — Step-by-step tutorial reverse-engineering the Jitter `Animated Web Gallery` template (paired with `JITTER-TEMPLATE-BREAKDOWN.md` and `jitter-tutorial/`)
 
 ![Showreel Contact Sheet](07-FINAL-EXPORT/SHOWREEL-CONTACT-SHEET.jpg)
 

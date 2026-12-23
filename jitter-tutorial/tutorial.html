@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, initial-scale=1.0" />
+<title>Jitter Tutorial — Animated Web Gallery (Step by Step)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #0D0B14; color: #F5F3FA;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: radial-gradient(circle at 80% 15%, #1E1436 0%, #0D0B14 55%, #09080E 100%); }
+
+  /* Subtle blueprint dot background */
+  #bg-dots {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(167,139,250,0.11) 1.5px, transparent 1.5px);
+    background-size: 36px 36px;
+  }
+
+  /* Persistent top course header */
+  #topbar {
+    position: absolute; top: 0; left: 0; right: 0; height: 76px; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 56px;
+    background: rgba(13,11,20,0.82); border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .brand-row { display: flex; align-items: center; gap: 16px; }
+  .j-badge {
+    padding: 6px 14px; border-radius: 8px;
+    background: #7B4DFF; color: #fff; font-weight: 800; font-size: 15px; letter-spacing: 0.06em;
+  }
+  .course-title { font-size: 18px; font-weight: 600; color: #C9C3D8; }
+  #step-pill {
+    padding: 8px 18px; border-radius: 999px;
+    background: rgba(123,77,255,0.16); border: 1px solid rgba(123,77,255,0.45);
+    color: #E2D6FF; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600;
+  }
+
+  /* Progress rail along very bottom */
+  #progress-bg { position: absolute; bottom: 0; left: 0; right: 0; height: 8px; background: rgba(255,255,255,0.08); z-index: 60; }
+  #progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #7B4DFF, #B494FF, #3B6EFF); }
+
+  /* Persistent clean bottom caption bar */
+  #caption-bar {
+    position: absolute; bottom: 26px; left: 56px; right: 56px; height: 64px; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 28px; border-radius: 14px;
+    background: rgba(22,18,34,0.92); border: 1px solid rgba(255,255,255,0.10);
+  }
+  #caption-text { font-size: 21px; font-weight: 500; color: #ECE8F6; }
+  #caption-text b { color: #B89BFF; font-weight: 700; }
+  #chapter-time { font-family: 'JetBrains Mono', monospace; font-size: 16px; color: #9E95B3; }
+
+  /* Scene container */
+  .scene {
+    position: absolute; top: 76px; left: 0; right: 0; bottom: 106px;
+    padding: 46px 56px 26px 56px;
+    display: none;
+  }
+  .scene.active { display: flex; gap: 48px; align-items: center; justify-content: space-between; }
+
+  .col-left { width: 44%; display: flex; flex-direction: column; gap: 20px; }
+  .col-right { width: 54%; height: 100%; position: relative; display: flex; align-items: center; justify-content: center; }
+
+  .step-tag {
+    display: inline-flex; width: fit-content; align-items: center; gap: 10px;
+    padding: 7px 16px; border-radius: 999px;
+    background: rgba(123,77,255,0.18); border: 1px solid rgba(167,139,250,0.45);
+    color: #C4AEFF; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  h1 { font-size: 62px; font-weight: 900; line-height: 1.04; letter-spacing: -0.035em; color: #FFFFFF; }
+  h2 { font-size: 46px; font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; color: #FFFFFF; }
+  .lead { font-size: 22px; line-height: 1.48; color: #C1B9D6; font-weight: 400; }
+
+  /* Spec pills / key-value cards */
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(123,77,255,0.18);
+    color: #DFD2FF;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.9em;
+  }
+  .spec-list { display: flex; flex-direction: column; gap: 12px; margin-top: 4px; }
+  .spec-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 15px 22px; border-radius: 12px;
+    background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.09);
+    font-size: 19px;
+  }
+  .spec-k { color: #A89EC2; font-weight: 500; }
+  .spec-v { color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+  .spec-v.purple { color: #C0A5FF; }
+  .spec-v.blue { color: #6EA1FF; }
+  .spec-v.lav { color: #F2ECFD; display: inline-flex; align-items: center; gap: 10px; }
+  .swatch { width: 20px; height: 20px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.3); display: inline-block; }
+
+  .callout {
+    padding: 18px 22px; border-radius: 12px;
+    background: rgba(59,110,255,0.12); border-left: 4px solid #3B6EFF;
+    font-size: 18px; line-height: 1.45; color: #D9E6FF;
+  }
+  .callout.warn { background: rgba(250,204,21,0.10); border-left-color: #FACC15; color: #FEF3C7; }
+
+  /* Live mini Jitter artboard simulator (1800x1200 scaled to 900x600 or 690x460!) */
+  .sim-shell {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #F2ECFD;
+    box-shadow: 0 36px 90px rgba(0,0,0,0.65), 0 0 0 2px rgba(255,255,255,0.14);
+  }
+  .sim-card {
+    position: absolute;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 8px 20px rgba(23,8,44,0.12);
+  }
+  .sim-card.soft-purple { background: #E4D7FB; }
+  .sim-card.soft-white { background: #FFFFFF; }
+  .sim-card img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .sim-badge {
+    position: absolute; top: 16px; left: 16px; z-index: 40;
+    padding: 6px 14px; border-radius: 999px;
+    background: rgba(13,11,20,0.78); color: #F2ECFD;
+    font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700;
+  }
+
+  /* Real Jitter UI screenshot card */
+  .ui-shot {
+    border-radius: 14px; overflow: hidden;
+    border: 1.5px solid rgba(167,139,250,0.35);
+    box-shadow: 0 26px 65px rgba(0,0,0,0.60);
+    background: #fff;
+  }
+  .ui-shot img { display: block; width: 100%; height: auto; }
+
+  /* Layer stack diagram (Step 2 & Step 4) */
+  .layer-node {
+    display: flex; align-items: center; gap: 14px;
+    padding: 15px 20px; border-radius: 12px;
+    background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.12);
+    font-size: 18px; font-weight: 600;
+  }
+  .layer-node.highlight { background: rgba(123,77,255,0.22); border-color: #9D7BFF; }
+  .layer-node.hidden-node { opacity: 0.65; border-style: dashed; }
+  .layer-node .tag {
+    margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 13px;
+    padding: 4px 10px; border-radius: 6px; background: rgba(255,255,255,0.10); color: #DDD5F2;
+  }
+
+  /* Timeline visualization widget */
+  .tl-box {
+    width: 100%; padding: 24px 26px; border-radius: 16px;
+    background: #14111E; border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+  }
+  .tl-ruler {
+    display: flex; justify-content: space-between;
+    margin-left: 240px; padding-bottom: 10px; margin-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.14);
+    font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9E95B3;
+  }
+  .tl-row { display: flex; align-items: center; height: 38px; margin-bottom: 8px; }
+  .tl-name { width: 240px; font-size: 15px; font-weight: 600; color: #DCD6EB; padding-right: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tl-track { position: relative; flex: 1; height: 24px; background: rgba(255,255,255,0.04); border-radius: 6px; }
+  .tl-bar {
+    position: absolute; top: 0; bottom: 0; border-radius: 6px;
+    background: #3E394F; border: 1px solid rgba(255,255,255,0.12);
+    display: flex; align-items: center; padding: 0 10px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #fff; font-weight: 700; white-space: nowrap;
+  }
+  .tl-bar.lit-in { background: linear-gradient(90deg, #7B4DFF, #A17CFF); border-color: #D2C0FF; box-shadow: 0 0 18px rgba(123,77,255,0.55); }
+  .tl-bar.lit-slide { background: linear-gradient(90deg, #2563EB, #5B96FF); border-color: #B4D1FF; box-shadow: 0 0 18px rgba(59,110,255,0.55); }
+  .tl-bar.lit-zoom { background: linear-gradient(90deg, #EC4899, #F472B6); border-color: #FBCFE8; box-shadow: 0 0 18px rgba(236,72,153,0.55); }
+  .tl-bar.lit-amb { background: linear-gradient(90deg, #64748B, #94A3B8); border-color: #E2E8F0; }
+  .tl-playhead {
+    position: absolute; top: -18px; bottom: -10px; width: 2.5px; background: #FF4D6D;
+    z-index: 20; pointer-events: none;
+  }
+  .tl-playhead::before {
+    content: ''; position: absolute; top: -5px; left: -5px; width: 12px; height: 12px; border-radius: 50%; background: #FF4D6D;
+  }
+
+  /* Recap Table */
+  table.recap { width: 100%; border-collapse: collapse; font-size: 16px; background: #14111E; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); }
+  table.recap th { text-align: left; padding: 13px 16px; background: rgba(123,77,255,0.22); color: #E4D8FF; font-family: 'JetBrains Mono', monospace; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; }
+  table.recap td { padding: 11px 16px; border-top: 1px solid rgba(255,255,255,0.07); color: #E5E1EE; }
+  table.recap td.mono { font-family: 'JetBrains Mono', monospace; color: #BCA2FF; font-weight: 600; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg-dots"></div>
+
+  <!-- Top Bar -->
+  <div id="topbar">
+    <div class="brand-row">
+      <div class="j-badge">JITTER TUTORIAL</div>
+      <div class="course-title">Animated Web Gallery — Built From Scratch (Exact Reverse-Engineering)</div>
+    </div>
+    <div id="step-pill">INTRO • 0 / 8</div>
+  </div>
+
+  <!-- ============ CH 0: INTRO & FINAL PREVIEW (0 - 6s) ============ -->
+  <div id="s0" class="scene">
+    <div class="col-left">
+      <div class="step-tag">FROM SCRATCH • 66 NODES • 8 ANIMATIONS</div>
+      <h1>How This Jitter<br/>Showreel Works</h1>
+      <p class="lead">Every pixel, hidden mask, layer trick, bezier curve, and overlapping timeline bar — decoded directly from your imported template so you can rebuild it from zero.</p>
+      <div class="spec-list">
+        <div class="spec-row"><span class="spec-k">Canvas</span><span class="spec-v">1800 × 1200 px (3:2)</span></div>
+        <div class="spec-row"><span class="spec-k">Duration</span><span class="spec-v">4.00s (0.50s end hold)</span></div>
+        <div class="spec-row"><span class="spec-k">Signature Curve</span><span class="spec-v purple">Natural • (0.8, 0, 0.2, 1)</span></div>
+      </div>
+    </div>
+    <div class="col-right">
+      <div id="s0-sim" class="sim-shell" style="width:900px;height:600px;">
+        <div id="s0-badge" class="sim-badge">LIVE RESULT • t = 0.00s</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CH 1: STEP 1 — CANVAS SETUP (6 - 13s) ============ -->
+  <div id="s1" class="scene">
+    <div class="col-left">
+      <div class="step-tag">STEP 1 OF 8 • CANVAS</div>
+      <h2>Create the Scene<br/>Artboard</h2>
+      <p class="lead">Create <b>1 single Scene</b>. There are <b>zero text layers</b> — the entire impact comes from clean card geometry, crisp clipping masks, and choreographed motion.</p>
+      <div class="spec-list">
+        <div class="spec-row"><span class="spec-k">Width × Height</span><span class="spec-v">1800 × 1200 px</span></div>
+        <div class="spec-row"><span class="spec-k">Background Fill</span><span class="spec-v lav"><span class="swatch" style="background:#F2ECFD;"></span>#F2ECFD</span></div>
+        <div class="spec-row"><span class="spec-k">Duration</span><span class="spec-v purple">4s</span></div>
+        <div class="spec-row"><span class="spec-k">Text / Fonts</span><span class="spec-v">None (0 layers)</span></div>
+      </div>
+    </div>
+    <div class="col-right" style="flex-direction:column;gap:28px;">
+      <div id="s1-board" style="width:720px;height:480px;border-radius:14px;background:#F2ECFD;position:relative;box-shadow:0 30px 70px rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center;border:3px solid #7B4DFF;">
+        <div style="text-align:center;color:#2E1C54;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:32px;font-weight:800;">1800 × 1200</div>
+          <div style="font-size:20px;font-weight:600;margin-top:8px;opacity:0.78;">Scene • Fill #F2ECFD • 4s</div>
+        </div>
+        <div style="position:absolute;top:16px;right:16px;padding:6px 12px;border-radius:8px;background:#7B4DFF;color:#fff;font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;">3:2 RATIO</div>
+      </div>
+      <div class="ui-shot" style="width:300px;position:absolute;right:14px;bottom:14px;">
+        <img src="assets/ui_inspector_scene.png" alt="Scene Inspector" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CH 2: STEP 2 — REUSABLE CARD (13 - 21s) ============ -->
+  <div id="s2" class="scene">
+    <div class="col-left">
+      <div class="step-tag">STEP 2 OF 8 • MASK CARD</div>
+      <h2>Build One Reusable<br/>Device Card</h2>
+      <p class="lead">Build this <b>once</b>, then duplicate it <b>12 times</b>. Every screenshot stays crisp and rounded because <b>Holder 1</b> masks the image inside.</p>
+      <div class="spec-list">
+        <div class="layer-node hidden-node"><span>▭ Frame</span><span class="tag">HIDDEN • 12px #17082C stroke</span></div>
+        <div class="layer-node highlight"><span>▦ Holder 1 (Mask)</span><span class="tag">Clip: ON • Corner: 20</span></div>
+        <div class="layer-node" style="margin-left:34px;"><span>🖼 Screenshot Image</span><span class="tag">732.24 × 472.06 px</span></div>
+      </div>
+      <div class="callout"><b>Pro tip:</b> Un-hide <b>Frame</b> anytime to turn every card into a sleek 12px dark-bordered browser frame!</div>
+    </div>
+    <div class="col-right">
+      <div id="s2-explode" style="position:relative;width:720px;height:520px;perspective:1200px;">
+        <div id="s2-l-img" style="position:absolute;left:110px;top:90px;width:500px;height:322px;border-radius:16px;overflow:hidden;box-shadow:0 28px 60px rgba(0,0,0,0.60);border:2px solid rgba(255,255,255,0.2);">
+          <img src="assets/groomup-home.jpg" style="width:100%;height:100%;object-fit:cover;" />
+        </div>
+        <div id="s2-l-mask" style="position:absolute;left:110px;top:90px;width:500px;height:322px;border-radius:20px;border:3.5px solid #9D7BFF;background:rgba(123,77,255,0.12);box-shadow:0 20px 50px rgba(123,77,255,0.25);display:flex;align-items:flex-end;justify-content:flex-start;padding:14px;">
+          <span style="padding:5px 12px;border-radius:6px;background:#7B4DFF;color:#fff;font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;">Holder 1 • Clip ON • R=20</span>
+        </div>
+        <div id="s2-l-frame" style="position:absolute;left:108px;top:88px;width:504px;height:326px;border-radius:20px;border:10px solid #17082C;outline:2px dashed #FACC15;outline-offset:4px;display:flex;align-items:flex-start;justify-content:flex-end;padding:12px;">
+          <span style="padding:4px 10px;border-radius:6px;background:#FACC15;color:#111;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:800;">Frame (Hidden)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CH 3: STEP 3 — 3x4 GRID MATH (21 - 29s) ============ -->
+  <div id="s3" class="scene">
+    <div class="col-left">
+      <div class="step-tag">STEP 3 OF 8 • GRID MATH</div>
+      <h2>Arrange 3 Columns<br/>with Exact Gaps</h2>
+      <p class="lead">Group the cards into <b>Left column</b> (4 cards), <b>Middle column</b> (<b>3 cards only!</b>), and <b>Right column</b> (4 cards) inside <b>Grid</b>.</p>
+      <div class="spec-list">
+        <div class="spec-row"><span class="spec-k">Grid Origin / Size</span><span class="spec-v">(-320, -238) • 2440×1676</span></div>
+        <div class="spec-row"><span class="spec-k">Column Pitch / Gap</span><span class="spec-v purple">853.88 px • 121.63 gap</span></div>
+        <div class="spec-row"><span class="spec-k">Row Pitch / Gap</span><span class="spec-v blue">601.97 px • 129.91 gap</span></div>
+      </div>
+      <div class="callout warn"><b>Watch closely:</b> Middle column intentionally <b>skips the center slot</b> (Y = 601.97). That's where our secret hero card goes next!</div>
+    </div>
+    <div class="col-right">
+      <div id="s3-grid-sim" class="sim-shell" style="width:820px;height:546px;background:#F2ECFD;"></div>
+    </div>
+  </div>
+
+  <!-- ============ CH 4: STEP 4 — SECRET DEVICE MAIN (29 - 36s) ============ -->
+  <div id="s4" class="scene">
+    <div class="col-left">
+      <div class="step-tag">STEP 4 OF 8 • SECRET TRICK</div>
+      <h2>Put Device Main<br/>ABOVE Grid</h2>
+      <p class="lead">Wrap everything in <b>Group</b> (<code>299.5, 213, 1201×774</code>), then lift the center card <b>one level above Grid</b> as <b>Device Main</b>.</p>
+      <div class="spec-list">
+        <div class="layer-node highlight"><span>📁 Group</span><span class="tag">Camera Zoom Target</span></div>
+        <div class="layer-node highlight" style="margin-left:28px;border-color:#F472B6;background:rgba(236,72,153,0.18);"><span>★ Device Main (Hero!)</span><span class="tag">FRONT • Center Slot</span></div>
+        <div class="layer-node" style="margin-left:28px;"><span>▦ Grid</span><span class="tag">BEHIND • 11 Cards</span></div>
+      </div>
+      <div class="callout"><b>Why this matters:</b> When <b>Device Main</b> scales up to <b>260%</b> at 0.00s, it sits cleanly <i>over</i> every other card with zero clipping!</div>
+    </div>
+    <div class="col-right" style="flex-direction:column;gap:20px;">
+      <div class="ui-shot" style="width:94%;">
+        <img src="assets/ui_layers_group.png" alt="Real Jitter Layers panel showing Group, Device Main, Grid" />
+      </div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:15px;color:#A89EC2;">Actual Jitter Layers tree from your imported file (top header cropped)</div>
+    </div>
+  </div>
+
+  <!-- ============ CH 5: STEP 5 — NATURAL EASING (36 - 44s) ============ -->
+  <div id="s5" class="scene">
+    <div class="col-left">
+      <div class="step-tag">STEP 5 OF 8 • EASING</div>
+      <h2>The Secret Sauce:<br/>Natural Curve</h2>
+      <p class="lead">Linear movement looks robotic. Every hero scale, slide, and zoom in this template shares <b>one identical bezier curve</b>: <b>Natural</b>.</p>
+      <div class="spec-list">
+        <div class="spec-row"><span class="spec-k">Jitter Preset</span><span class="spec-v purple">Natural</span></div>
+        <div class="spec-row"><span class="spec-k">Exact CSS Bezier</span><span class="spec-v blue">cubic-bezier(0.8, 0, 0.2, 1)</span></div>
+        <div class="spec-row"><span class="spec-k">Feel</span><span class="spec-v">Slow start → fast snap → silk stop</span></div>
+      </div>
+      <div class="ui-shot" style="width:320px;margin-top:8px;">
+        <img src="assets/ui_easing.png" alt="Jitter Easing panel" />
+      </div>
+    </div>
+    <div class="col-right" style="flex-direction:column;gap:28px;">
+      <div style="width:740px;padding:28px;border-radius:18px;background:#14111E;border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;gap:36px;">
+        <svg viewBox="0 0 240 240" width="240" height="240" style="background:#0B0912;border-radius:12px;border:1px solid rgba(255,255,255,0.12);flex-shrink:0;">
+          <line x1="20" y1="220" x2="220" y2="20" stroke="rgba(255,255,255,0.16)" stroke-width="2" stroke-dasharray="6 6"/>
+          <line x1="20" y1="220" x2="180" y2="220" stroke="#7B4DFF" stroke-width="2" opacity="0.55"/>
+          <line x1="220" y1="20" x2="60" y2="20" stroke="#7B4DFF" stroke-width="2" opacity="0.55"/>
+          <path d="M 20 220 C 180 220 60 20 220 20" fill="none" stroke="#B494FF" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="180" cy="220" r="6" fill="#7B4DFF"/>
+          <circle cx="60" cy="20" r="6" fill="#7B4DFF"/>
+          <circle id="s5-dot-lin" cx="20" cy="220" r="7" fill="#94A3B8"/>
+          <circle id="s5-dot-nat" cx="20" cy="220" r="9" fill="#3B6EFF" stroke="#fff" stroke-width="2.5"/>
+        </svg>
+        <div style="flex:1;display:flex;flex-direction:column;gap:24px;">
+          <div>
+            <div style="font-size:16px;color:#94A3B8;font-weight:700;margin-bottom:10px;">NONE (LINEAR) — ROBOTIC</div>
+            <div style="height:26px;background:rgba(255,255,255,0.06);border-radius:999px;position:relative;">
+              <div id="s5-ball-lin" style="position:absolute;top:-5px;left:0;width:36px;height:36px;border-radius:50%;background:#94A3B8;"></div>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:16px;color:#C0A5FF;font-weight:700;margin-bottom:10px;">NATURAL (0.8, 0, 0.2, 1) — PREMIUM</div>
+            <div style="height:26px;background:rgba(123,77,255,0.14);border-radius:999px;position:relative;">
+              <div id="s5-ball-nat" style="position:absolute;top:-5px;left:0;width:36px;height:36px;border-radius:50%;background:#3B6EFF;box-shadow:0 0 22px rgba(59,110,255,0.75);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CH 6: STEP 6 — FOLDER "In" (44 - 51s) ============ -->
+  <div id="s6" class="scene">
+    <div class="col-left">
+      <div class="step-tag">STEP 6 OF 8 • ANIMATE "In"</div>
+      <h2>Zoom-Out Reveal<br/><span style="color:#C0A5FF;">0.00s → 1.50s</span></h2>
+      <p class="lead">Switch to <b>Animate</b> tab and add 2 actions inside folder <b>In</b>. At <code>0.00s</code>, <code>Device Main</code> covers the whole screen at <b>260%</b> (<code>1904×1227 px</code>).</p>
+      <div class="spec-list">
+        <div class="spec-row"><span class="spec-k">Device Main • Scale</span><span class="spec-v purple">260% → 100% • 1.5s</span></div>
+        <div class="spec-row"><span class="spec-k">Grid • Opacity</span><span class="spec-v">0% → 100% • 0.6s (None)</span></div>
+      </div>
+      <div class="callout"><b>Center origin dot:</b> Keep the Scale origin centered so <code>Device Main</code> lands seamlessly in the empty slot!</div>
+    </div>
+    <div class="col-right" style="flex-direction:column;gap:18px;justify-content:center;">
+      <div id="s6-sim" class="sim-shell" style="width:600px;height:400px;"></div>
+      <div class="tl-box" id="tl-s6" style="padding:18px 22px;"></div>
+    </div>
+  </div>
+
+  <!-- ============ CH 7: STEP 7 — FOLDER "Slide" (51 - 58s) ============ -->
+  <div id="s7" class="scene">
+    <div class="col-left">
+      <div class="step-tag">STEP 7 OF 8 • ANIMATE "Slide"</div>
+      <h2>Counter-Scroll<br/><span style="color:#6EA1FF;">1.00s → 2.50s</span></h2>
+      <p class="lead">Start <b>0.5s BEFORE In finishes!</b> Move <b>Middle + Device Main</b> UP and <b>Left + Right</b> DOWN by <b>exactly 1 row pitch (±601.97 px)</b>.</p>
+      <div class="spec-list">
+        <div class="spec-row"><span class="spec-k">Device Main • Move</span><span class="spec-v blue">Y: -601.97 px (↑ UP)</span></div>
+        <div class="spec-row"><span class="spec-k">Middle column • Move</span><span class="spec-v blue">Y: -601.97 px (↑ UP)</span></div>
+        <div class="spec-row"><span class="spec-k">Left &amp; Right • Move</span><span class="spec-v purple">Y: +601.97 px (↓ DOWN)</span></div>
+      </div>
+      <div class="callout"><b>Exact pitch = zero holes:</b> <code>Device 3</code> (Journey Car Rentals) drops dead-center while off-canvas <code>Device 4</code> fills in seamlessly!</div>
+    </div>
+    <div class="col-right" style="flex-direction:column;gap:18px;justify-content:center;">
+      <div id="s7-sim" class="sim-shell" style="width:600px;height:400px;"></div>
+      <div class="tl-box" id="tl-s7" style="padding:18px 22px;"></div>
+    </div>
+  </div>
+
+  <!-- ============ CH 8: STEP 8 — OVERLAPPING GROUP SCALE (58 - 65s) ============ -->
+  <div id="s8" class="scene">
+    <div class="col-left">
+      <div class="step-tag">STEP 8 OF 8 • DEBUG ZOOM</div>
+      <h2>Two Overlapping<br/>Group · Scale Bars</h2>
+      <p class="lead">Add a continuous subtle drift across <code>0 → 3.5s</code>, then overlay the hero <b>200% finale zoom</b> starting at <code>2.00s</code> (<b>0.5s overlap!</b>).</p>
+      <div class="spec-list">
+        <div class="spec-row"><span class="spec-k">Bottom Bar (Drift)</span><span class="spec-v">0–3.5s • 100→125% • None</span></div>
+        <div class="spec-row"><span class="spec-k">Upper Bar (Finale)</span><span class="spec-v purple">2–3.5s • Init OFF → 200%</span></div>
+      </div>
+      <div class="callout warn"><b>Debug Catch:</b> Final scale is <b>200%</b> (<code>732.24 × 2 = 1464 px</code>, 81% of width) — <b>NOT 250%</b>! Leaving <i>Initial value OFF</i> picks up smoothly from the drift.</div>
+    </div>
+    <div class="col-right" style="flex-direction:column;gap:18px;justify-content:center;">
+      <div id="s8-sim" class="sim-shell" style="width:600px;height:400px;"></div>
+      <div class="tl-box" id="tl-s8" style="padding:18px 22px;"></div>
+    </div>
+  </div>
+
+  <!-- ============ CH 9: FULL RECAP & CHECKLIST (65 - 72s) ============ -->
+  <div id="s9" class="scene">
+    <div class="col-left" style="width:52%;">
+      <div class="step-tag">COMPLETE CHEAT SHEET • ALL 8 OPERATIONS</div>
+      <h2>Exact Build Recipe</h2>
+      <table class="recap">
+        <thead><tr><th>Folder</th><th>Layer</th><th>Action</th><th>Time</th><th>Value / Ease</th></tr></thead>
+        <tbody>
+          <tr><td>In</td><td>Device Main</td><td>Scale</td><td class="mono">0.0–1.5s</td><td>260→100% · Natural</td></tr>
+          <tr><td>In</td><td>Grid</td><td>Opacity</td><td class="mono">0.0–0.6s</td><td>0→100% · None</td></tr>
+          <tr><td>Slide</td><td>Device Main</td><td>Move</td><td class="mono">1.0–2.5s</td><td>Y: -601.97 · Natural</td></tr>
+          <tr><td>Slide</td><td>Middle col</td><td>Move</td><td class="mono">1.0–2.5s</td><td>Y: -601.97 · Natural</td></tr>
+          <tr><td>Slide</td><td>Left col</td><td>Move</td><td class="mono">1.0–2.5s</td><td>Y: +601.97 · Natural</td></tr>
+          <tr><td>Slide</td><td>Right col</td><td>Move</td><td class="mono">1.0–2.5s</td><td>Y: +601.97 · Natural</td></tr>
+          <tr><td>root</td><td>Group</td><td>Scale</td><td class="mono">2.0–3.5s</td><td>→ 200% · Natural</td></tr>
+          <tr><td>root</td><td>Group</td><td>Scale</td><td class="mono">0.0–3.5s</td><td>100→125% · None</td></tr>
+        </tbody>
+      </table>
+      <div class="callout" style="margin-top:4px;"><b>Customize in 2 min:</b> Swap <b>Device Main</b> (hero #1), <b>Middle → Device 3</b> (finale hero), and export <b>1080p • 60fps</b>. Flip <code>#F2ECFD → #000000</code> for dark mode!</div>
+    </div>
+    <div class="col-right" style="width:46%;flex-direction:column;gap:18px;">
+      <div id="s9-sim" class="sim-shell" style="width:700px;height:466px;">
+        <div id="s9-badge" class="sim-badge">FINAL LOOP • t = 0.00s</div>
+      </div>
+      <div style="font-size:16px;color:#A89EC2;font-family:'JetBrains Mono',monospace;">Save &amp; check JITTER-TEMPLATE-BREAKDOWN.md for exact floats</div>
+    </div>
+  </div>
+
+  <!-- Bottom Caption & Progress -->
+  <div id="caption-bar">
+    <div id="caption-text">Welcome — let's reverse-engineer Jitter's <b>Animated Web Gallery</b> step by step.</div>
+    <div id="chapter-time">00:00 / 01:12</div>
+  </div>
+  <div id="progress-bg"><div id="progress-fill"></div></div>
+</div>
+
+<script>
+// Exact bezier solver matching Jitter's "Natural" curve: cubic-bezier(0.8, 0, 0.2, 1)
+function cubicBezier(p1x, p1y, p2x, p2y) {
+  return function(x) {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    let t = x;
+    for (let i = 0; i < 8; i++) {
+      const cx = 3*p1x, bx = 3*(p2x - p1x) - cx, ax = 1 - cx - bx;
+      const dx = (3*ax*t + 2*bx)*t + cx;
+      const fx = ((ax*t + bx)*t + cx)*t - x;
+      if (Math.abs(dx) < 1e-6) break;
+      t = Math.max(0, Math.min(1, t - fx / dx));
+    }
+    const cy = 3*p1y, by = 3*(p2y - p1y) - cy, ay = 1 - cy - by;
+    return ((ay*t + by)*t + cy)*t;
+  };
+}
+const natural = cubicBezier(0.8, 0, 0.2, 1);
+const clamp = (v, a=0, b=1) => Math.max(a, Math.min(b, v));
+const prog = (t, a, b) => clamp((t - a) / Math.max(1e-6, b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+
+// Build an accurate scaled miniature of the REAL Jitter 1800x1200 Animated Web Gallery inside a container!
+function buildGallerySim(container, opts = {}) {
+  const cw = container.clientWidth || parseInt(container.style.width);
+  const s = cw / 1800; // exact scale factor!
+  const cardW = 732.244 * s, cardH = 472.061 * s;
+  const colPitch = 853.878 * s, rowPitch = 601.969 * s;
+  const gx = -320 * s, gy = -238 * s;
+
+  const group = document.createElement('div');
+  group.style.cssText = `position:absolute;inset:0;transform-origin:50% 50%;`;
+
+  const grid = document.createElement('div');
+  grid.style.cssText = `position:absolute;left:${gx}px;top:${gy}px;width:${2440*s}px;height:${1676*s}px;`;
+
+  function makeCol(xOff, cards) {
+    const col = document.createElement('div');
+    col.style.cssText = `position:absolute;left:${xOff}px;top:0;width:${cardW}px;height:${1676*s}px;`;
+    cards.forEach(([yOff, kind, src]) => {
+      const d = document.createElement('div');
+      d.className = 'sim-card ' + kind;
+      d.style.cssText = `left:0;top:${yOff*s}px;width:${cardW}px;height:${cardH}px;border-radius:${20*s}px;`;
+      if (src) {
+        const im = document.createElement('img');
+        im.src = src;
+        d.appendChild(im);
+      }
+      col.appendChild(d);
+    });
+    return col;
+  }
+
+  const leftCol = makeCol(0, [
+    [-602.06, 'soft-purple', 'assets/hershey-splash.jpg'],
+    [0, 'soft-white', 'assets/groomup-shirts.jpg'],
+    [601.97, 'soft-purple', 'assets/menuar-desktop.jpg'],
+    [1203.94, 'soft-white', 'assets/groomup-pdp.jpg'],
+  ]);
+  const midCol = makeCol(colPitch, [
+    [0, 'soft-white', 'assets/groomup-collection.jpg'],
+    // NO CENTER SLOT (601.97) — reserved for Device Main!
+    [1203.94, 'soft-white', 'assets/journey-fleet.jpg'],
+    [1805.91, 'soft-white', 'assets/hershey-pdp.jpg'],
+  ]);
+  const rightCol = makeCol(colPitch * 2, [
+    [-602.06, 'soft-purple', 'assets/journey-home.jpg'],
+    [0, 'soft-white', 'assets/hershey-pdp.jpg'],
+    [601.97, 'soft-purple', 'assets/groomup-collection.jpg'],
+    [1203.94, 'soft-white', 'assets/menuar-desktop.jpg'],
+  ]);
+
+  grid.appendChild(leftCol);
+  grid.appendChild(midCol);
+  grid.appendChild(rightCol);
+
+  // Device Main sits ABOVE Grid!
+  const devMain = document.createElement('div');
+  devMain.className = 'sim-card';
+  devMain.style.cssText = `left:${533.88*s}px;top:${363.97*s}px;width:${cardW}px;height:${cardH}px;border-radius:${20*s}px;transform-origin:50% 50%;z-index:10;`;
+  const dmImg = document.createElement('img');
+  dmImg.src = 'assets/groomup-home.jpg';
+  devMain.appendChild(dmImg);
+
+  if (opts.highlightMissing) {
+    const hole = document.createElement('div');
+    hole.style.cssText = `position:absolute;left:${colPitch}px;top:${601.97*s}px;width:${cardW}px;height:${cardH}px;border-radius:${20*s}px;border:${Math.max(2,6*s)}px dashed #7B4DFF;background:rgba(123,77,255,0.14);display:flex;align-items:center;justify-content:center;color:#4C1D95;font-family:'JetBrains Mono',monospace;font-size:${Math.max(12,48*s)}px;font-weight:800;text-align:center;`;
+    hole.innerHTML = 'EMPTY SLOT<br/>(Device Main)';
+    midCol.appendChild(hole);
+  }
+
+  group.appendChild(grid);
+  group.appendChild(devMain);
+  container.appendChild(group);
+
+  return {
+    s, rowPitch, group, grid, leftCol, midCol, rightCol, devMain,
+    apply(t) {
+      // Exact Jitter animation timing & curves!
+      const pIn = natural(prog(t, 0.0, 1.5));
+      const pOp = prog(t, 0.0, 0.6); // None (linear)
+      const pSlide = natural(prog(t, 1.0, 2.5));
+      const pAmb = prog(t, 0.0, 3.5);
+      const pZoom = natural(prog(t, 2.0, 3.5));
+
+      const dmScale = lerp(2.6, 1.0, pIn);
+      const slideY = pSlide * rowPitch;
+      // Blend ambient 1.0->1.25 seamlessly into 2.0 finale scale at t=2.0..3.5 (exact visual result from steps/224!)
+      const ambScale = lerp(1.0, 1.25, pAmb);
+      const ambAt2 = lerp(1.0, 1.25, 2.0 / 3.5);
+      const groupScale = (t < 2.0) ? ambScale : lerp(ambAt2, 2.0, pZoom);
+
+      grid.style.opacity = pOp.toFixed(3);
+      devMain.style.transform = `translateY(${(-slideY).toFixed(1)}px) scale(${dmScale.toFixed(4)})`;
+      midCol.style.transform = `translateY(${(-slideY).toFixed(1)}px)`;
+      leftCol.style.transform = `translateY(${(slideY).toFixed(1)}px)`;
+      rightCol.style.transform = `translateY(${(slideY).toFixed(1)}px)`;
+      group.style.transform = `scale(${groupScale.toFixed(4)})`;
+    }
+  };
+}
+
+// Build interactive timeline widget
+function buildTimeline(el, activeClass) {
+  const rows = [
+    ['In · Device Main · Scale', 0, 1.5, '260→100% Natural', 'in'],
+    ['In · Grid · Opacity', 0, 0.6, '0→100%', 'in'],
+    ['Slide · Device Main · Move', 1.0, 2.5, 'Y -601.97 Natural', 'slide'],
+    ['Slide · Middle col · Move', 1.0, 2.5, 'Y -601.97 Natural', 'slide'],
+    ['Slide · Left/Right · Move', 1.0, 2.5, 'Y +601.97 Natural', 'slide'],
+    ['Group · Scale (Finale)', 2.0, 3.5, '→ 200% Natural', 'zoom'],
+    ['Group · Scale (Drift)', 0, 3.5, '100→125% Linear', 'amb'],
+  ];
+  let html = `<div class="tl-ruler"><span>0s</span><span>1s</span><span>2s</span><span>3s</span><span>4s</span></div><div style="position:relative;">`;
+  html += `<div class="tl-playhead" style="left:240px;"></div>`;
+  for (const [label, a, b, txt, grp] of rows) {
+    const leftPct = (a / 4.0) * 100;
+    const widthPct = ((b - a) / 4.0) * 100;
+    const cls = (activeClass.includes(grp)) ? `lit-${grp}` : '';
+    html += `<div class="tl-row"><div class="tl-name">${label}</div><div class="tl-track"><div class="tl-bar ${cls}" style="left:${leftPct}%;width:${widthPct}%;">${txt}</div></div></div>`;
+  }
+  html += `</div>`;
+  el.innerHTML = html;
+  const ph = el.querySelector('.tl-playhead');
+  return t => {
+    const trackW = el.querySelector('.tl-track').clientWidth;
+    ph.style.left = `${240 + (clamp(t, 0, 4) / 4.0) * trackW}px`;
+  };
+}
+
+// Instantiate sims
+const sim0 = buildGallerySim(document.getElementById('s0-sim'));
+const sim3 = buildGallerySim(document.getElementById('s3-grid-sim'), { highlightMissing: true });
+sim3.group.style.transform = 'scale(0.68)';
+sim3.devMain.style.display = 'none';
+const sim6 = buildGallerySim(document.getElementById('s6-sim'));
+const sim7 = buildGallerySim(document.getElementById('s7-sim'));
+const sim8 = buildGallerySim(document.getElementById('s8-sim'));
+const sim9 = buildGallerySim(document.getElementById('s9-sim'));
+
+const tl6 = buildTimeline(document.getElementById('tl-s6'), ['in']);
+const tl7 = buildTimeline(document.getElementById('tl-s7'), ['slide']);
+const tl8 = buildTimeline(document.getElementById('tl-s8'), ['zoom', 'amb']);
+
+const chapters = [
+  [0, 6, 's0', 'INTRO • 0 / 8', "Here's the exact <b>4-second Jitter template</b> we decoded — let's build it step by step from zero."],
+  [6, 13, 's1', 'STEP 1 / 8', "Start with one <b>1800 × 1200 px</b> artboard filled with soft lavender <b>#F2ECFD</b> and <b>4s</b> duration."],
+  [13, 21, 's2', 'STEP 2 / 8', "Build one card: <b>Image → Holder 1 (Clip ON, Corner 20) → hidden Frame</b>, then duplicate 12×."],
+  [21, 29, 's3', 'STEP 3 / 8', "Lay out 3 columns spaced <b>853.88 px</b> apart, rows <b>601.97 px</b> — and skip the center slot!"],
+  [29, 36, 's4', 'STEP 4 / 8', "Place <b>Device Main</b> one level <b>above Grid</b> so it scales to 260% over everything cleanly."],
+  [36, 44, 's5', 'STEP 5 / 8', "Set every hero motion to Jitter's <b>Natural</b> curve — <b>cubic-bezier(0.8, 0, 0.2, 1)</b>."],
+  [44, 51, 's6', 'STEP 6 / 8', "Folder <b>In</b>: zoom <b>Device Main</b> from <b>260% → 100%</b> while fading <b>Grid</b> 0% → 100%."],
+  [51, 58, 's7', 'STEP 7 / 8', "Overlap <b>0.5s</b> earlier! Slide middle <b>UP -601.97 px</b> and outer columns <b>DOWN +601.97 px</b>."],
+  [58, 65, 's8', 'STEP 8 / 8', "Stack linear drift (<b>100→125%</b>) with <b>Initial OFF → 200%</b> finale zoom — zero snap!"],
+  [65, 72, 's9', 'COMPLETE • 8 / 8', "Swap your own screenshots, optionally un-hide <b>Frame</b>, and export <b>1080p • 60 fps</b>!"],
+];
+
+const fmtTime = s => {
+  const m = Math.floor(s / 60), sec = Math.floor(s % 60);
+  return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+};
+
+window.renderAt = function(t) {
+  const total = 72;
+  document.getElementById('progress-fill').style.width = `${clamp(t / total) * 100}%`;
+  document.getElementById('chapter-time').textContent = `${fmtTime(t)} / 01:12`;
+
+  let active = chapters[chapters.length - 1];
+  for (const ch of chapters) { if (t >= ch[0] && t < ch[1]) { active = ch; break; } }
+  const [t0, t1, sid, pill, caption] = active;
+  document.getElementById('step-pill').textContent = pill;
+  document.getElementById('caption-text').innerHTML = caption;
+  for (const el of document.querySelectorAll('.scene')) el.classList.toggle('active', el.id === sid);
+  const local = t - t0;
+
+  if (sid === 's0') {
+    const loopT = (local * 0.85) % 4.0;
+    sim0.apply(loopT);
+    document.getElementById('s0-badge').textContent = `LIVE RESULT • t = ${loopT.toFixed(2)}s`;
+  } else if (sid === 's1') {
+    const k = natural(prog(local, 0, 1.4));
+    document.getElementById('s1-board').style.transform = `scale(${lerp(0.86, 1.0, k)})`;
+  } else if (sid === 's2') {
+    // Animate exploding 3-layer card stack so viewer visually sees Frame / Holder 1 / Image!
+    const sep = Math.sin(prog(local, 0.3, 6.8) * Math.PI) * 1.0;
+    const tilt = `rotateY(${(-22 * sep).toFixed(1)}deg) rotateX(${(12 * sep).toFixed(1)}deg)`;
+    document.getElementById('s2-l-img').style.transform = `${tilt} translateZ(${(-75 * sep).toFixed(1)}px) translate(${(-55 * sep).toFixed(1)}px, ${(45 * sep).toFixed(1)}px)`;
+    document.getElementById('s2-l-mask').style.transform = `${tilt} translateZ(0px)`;
+    document.getElementById('s2-l-frame').style.transform = `${tilt} translateZ(${(85 * sep).toFixed(1)}px) translate(${(60 * sep).toFixed(1)}px, ${(-50 * sep).toFixed(1)}px)`;
+  } else if (sid === 's3') {
+    const k = natural(prog(local, 0.2, 2.0));
+    sim3.grid.style.opacity = clamp(prog(local, 0, 0.6));
+    sim3.group.style.transform = `scale(${lerp(0.56, 0.66, k)})`;
+  } else if (sid === 's5') {
+    const p = ((local % 2.4) / 2.0);
+    const x = clamp(p, 0, 1);
+    const xn = natural(x);
+    document.getElementById('s5-ball-lin').style.left = `${x * 380}px`;
+    document.getElementById('s5-ball-nat').style.left = `${xn * 380}px`;
+    document.getElementById('s5-dot-lin').setAttribute('cx', 20 + x * 200);
+    document.getElementById('s5-dot-lin').setAttribute('cy', 220 - x * 200);
+    document.getElementById('s5-dot-nat').setAttribute('cx', 20 + x * 200);
+    document.getElementById('s5-dot-nat').setAttribute('cy', 220 - xn * 200);
+  } else if (sid === 's6') {
+    const loopT = Math.min(1.5, ((local % 3.2) / 2.4) * 1.5);
+    sim6.apply(loopT); tl6(loopT);
+  } else if (sid === 's7') {
+    const loopT = 1.0 + Math.min(1.5, ((local % 3.2) / 2.4) * 1.5);
+    sim7.apply(loopT); tl7(loopT);
+  } else if (sid === 's8') {
+    const loopT = ((local % 4.0) / 4.0) * 3.85;
+    sim8.apply(loopT); tl8(loopT);
+  } else if (sid === 's9') {
+    const loopT = (local * 0.72) % 4.0;
+    sim9.apply(loopT);
+    document.getElementById('s9-badge').textContent = `FINAL LOOP • t = ${loopT.toFixed(2)}s`;
+  }
+};
+
+window.renderAt(0);
+</script>
+</body>
+</html>
