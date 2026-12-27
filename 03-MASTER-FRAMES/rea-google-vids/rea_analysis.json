@@ -1,0 +1,282 @@
+{
+  "video": "YTSave.to_YouTube_Media_4SCjXcBeW1E_Introducing-Google-Vids_003_1080p.mp4",
+  "resolution": "1920x1080",
+  "fps": 29.97,
+  "duration": 86.72,
+  "shots_estimated": 45,
+  "avg_shot_len_s": 1.93,
+  "cuts": [
+    {
+      "frame": 187,
+      "time": 6.24,
+      "score": 3.54,
+      "kind": "smooth_morph_or_wipe"
+    },
+    {
+      "frame": 221,
+      "time": 7.37,
+      "score": 2.68,
+      "kind": "smooth_morph_or_wipe"
+    },
+    {
+      "frame": 293,
+      "time": 9.78,
+      "score": 3.8,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 404,
+      "time": 13.48,
+      "score": 6.6,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 540,
+      "time": 18.02,
+      "score": 3.02,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 653,
+      "time": 21.79,
+      "score": 3.64,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 671,
+      "time": 22.39,
+      "score": 3.18,
+      "kind": "smooth_morph_or_wipe"
+    },
+    {
+      "frame": 727,
+      "time": 24.26,
+      "score": 4.35,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 746,
+      "time": 24.89,
+      "score": 2.95,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 768,
+      "time": 25.63,
+      "score": 6.72,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 809,
+      "time": 26.99,
+      "score": 3.48,
+      "kind": "smooth_morph_or_wipe"
+    },
+    {
+      "frame": 916,
+      "time": 30.56,
+      "score": 6.18,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 992,
+      "time": 33.1,
+      "score": 4.1,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 1051,
+      "time": 35.07,
+      "score": 2.76,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 1148,
+      "time": 38.3,
+      "score": 2.67,
+      "kind": "smooth_morph_or_wipe"
+    },
+    {
+      "frame": 1185,
+      "time": 39.54,
+      "score": 4.89,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 1206,
+      "time": 40.24,
+      "score": 2.55,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 1237,
+      "time": 41.27,
+      "score": 5.05,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 1275,
+      "time": 42.54,
+      "score": 5.38,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 1314,
+      "time": 43.84,
+      "score": 4.81,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 1349,
+      "time": 45.01,
+      "score": 2.77,
+      "kind": "smooth_morph_or_wipe"
+    },
+    {
+      "frame": 1394,
+      "time": 46.51,
+      "score": 7.72,
+      "kind": "smooth_morph_or_wipe"
+    },
+    {
+      "frame": 1431,
+      "time": 47.75,
+      "score": 7.72,
+      "kind": "smooth_morph_or_wipe"
+    },
+    {
+      "frame": 1469,
+      "time": 49.02,
+      "score": 3.57,
+      "kind": "smooth_morph_or_wipe"
+    },
+    {
+      "frame": 1510,
+      "time": 50.38,
+      "score": 4.14,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 1605,
+      "time": 53.55,
+      "score": 4.29,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 1633,
+      "time": 54.49,
+      "score": 3.99,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 1683,
+      "time": 56.16,
+      "score": 3.69,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 1716,
+      "time": 57.26,
+      "score": 3.1,
+      "kind": "smooth_morph_or_wipe"
+    },
+    {
+      "frame": 1770,
+      "time": 59.06,
+      "score": 2.45,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 1804,
+      "time": 60.19,
+      "score": 5.39,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 1924,
+      "time": 64.2,
+      "score": 5.46,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 1955,
+      "time": 65.23,
+      "score": 21.18,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 1980,
+      "time": 66.07,
+      "score": 12.38,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 2010,
+      "time": 67.07,
+      "score": 6.6,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 2040,
+      "time": 68.07,
+      "score": 4.82,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 2070,
+      "time": 69.07,
+      "score": 7.5,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 2153,
+      "time": 71.84,
+      "score": 9.42,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 2206,
+      "time": 73.61,
+      "score": 2.21,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 2249,
+      "time": 75.04,
+      "score": 6.38,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 2278,
+      "time": 76.01,
+      "score": 3.75,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 2357,
+      "time": 78.65,
+      "score": 5.19,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 2423,
+      "time": 80.85,
+      "score": 4.02,
+      "kind": "hard_cut"
+    },
+    {
+      "frame": 2477,
+      "time": 82.65,
+      "score": 12.96,
+      "kind": "hard_cut"
+    }
+  ],
+  "rea_modules_available": [
+    "shots",
+    "transitions",
+    "camera_track",
+    "motion",
+    "audio",
+    "overlay"
+  ]
+}

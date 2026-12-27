@@ -1,9 +1,37 @@
 # Third-party reference videos (keep local only)
 ref video_1.mp4
 ref_video_2.mp4
+reference video.mp4
+reference video 2.mp4
+YTSave.to_YouTube_Media_*.mp4
 00-REFERENCE-VIDEO/*.mp4
 00-REFERENCE-VIDEO/*.mov
 00-REFERENCE-VIDEO/*.webm
+
+# Cloned external analysis repositories (reference via GitHub URL)
+rea-video/
+reanimate/
+
+# Extracted third-party reference frames (keep JSON analysis reports only)
+03-MASTER-FRAMES/rea-google-vids-style/
+03-MASTER-FRAMES/reanimate-google-vids/
+03-MASTER-FRAMES/reanimate-ref2-intro/
+03-MASTER-FRAMES/reanimate-ref2-full/
+
+# After Effects transient logs, superseded backups & unused intermediates
+05-AFTER-EFFECTS-PROJECT/*.aep Logs/
+05-AFTER-EFFECTS-PROJECT/previews/Kishore-Intro-v2-backup.aep
+05-AFTER-EFFECTS-PROJECT/previews/FULL_ERR*.aep
+05-AFTER-EFFECTS-PROJECT/previews/V3_ERR*.aep
+05-AFTER-EFFECTS-PROJECT/previews/cmp_v1/
+05-AFTER-EFFECTS-PROJECT/previews/cmp_v2/
+05-AFTER-EFFECTS-PROJECT/previews/full_qc_v1/
+05-AFTER-EFFECTS-PROJECT/previews/final_qc_v3/v3_*.jpg
+05-AFTER-EFFECTS-PROJECT/previews/qc_20s/s_*.jpg
+05-AFTER-EFFECTS-PROJECT/assets/v2/showreel-48s-stereo.wav
+05-AFTER-EFFECTS-PROJECT/assets/v3/showreel-52s-stereo.wav
+05-AFTER-EFFECTS-PROJECT/assets/intro-sfx-stereo.wav
+07-FINAL-EXPORT/INTRO-5-SECOND-PREVIEW.mp4
 
 # Personal portfolio captures containing portrait/avatar
 01-BRAND/Portfolio-Reference/
